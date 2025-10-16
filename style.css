@@ -1,0 +1,734 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+/* ------------------------- */
+/* 0. PALETAS Y VARIABLES CSS */
+/* ------------------------- */
+
+:root {
+    /* -- BASE (Coral Renacentista / CLARO) -- */
+    --fondo: #FBF6F2; 
+    --fondo-tarjeta: #FFF9F6; 
+    --header-bg: #FFF1EE; 
+    --nav-bg: linear-gradient(180deg, #FFF6F4 0%, #FFF1EE 100%);
+    --nav-border: rgba(138,75,69,0.06);
+
+    /* Tipografía */
+    --texto-principal: #4A1E19; 
+    --texto-muted: #7E3A31; 
+    --muted-2: #A86B60; 
+    
+    /* Acentos */
+    --amarillo: #E6C46A; 
+    --icono-claro: #C68D2A; 
+    --oxido: #B85A36; 
+    --oxido-light: #D68960; 
+    --rojo-vivo: #C24B3B; 
+    --accent: #8E2E2D; 
+
+    /* Componentes */
+    --card-bg: var(--fondo-tarjeta);
+    --card-border: rgba(180,90,50,0.06);
+    --input-bg: #FFF8F5;
+    --input-border: rgba(150,80,45,0.08);
+
+    /* Utilidades y Footer */
+    --sombra: rgba(75,40,25,0.08);
+    --sombra-strong: rgba(75,40,25,0.12);
+    --overlay: rgba(20,10,5,0.45);
+    --oscuro-footer: #4a2b1d;
+    --footer-text: #FFF6E8;
+}
+
+/* MODO OSCURO (Gótico) */
+body.dark-mode {
+    /* Fondo y Superficies */
+    --fondo: #0F0D10; 
+    --fondo-tarjeta: #161418;
+    --header-bg: linear-gradient(180deg,#1A1517 0%, #29181A 100%); 
+    --nav-bg: var(--header-bg);
+    --nav-border: rgba(255,215,160,0.04);
+    
+    /* Tipografía */
+    --texto-principal: #F6EDE8; 
+    --texto-muted: #BFAFA6; 
+    --muted-2: #8F7D78;
+    
+    /* Acentos */
+    --amarillo: #D6A94A; 
+    --icono-claro: #FFD27A; 
+    --oxido: #C36B4A; 
+    --oxido-light: #D08958;
+    --rojo-vivo: #8B1B1A; 
+    --accent: #B33A2E; 
+
+    /* Componentes */
+    --card-bg: #1B1718;
+    --card-border: rgba(255,215,160,0.03);
+    --input-bg: #222021;
+    --input-border: rgba(255,215,160,0.04);
+    
+    /* Utilidades y Footer */
+    --sombra: rgba(0,0,0,0.6);
+    --sombra-strong: rgba(0,0,0,0.75);
+    --overlay: rgba(6,4,5,0.6);
+    --oscuro-footer: #080606;
+}
+
+/* ------------------------- */
+/* 1. RESET Y BASE           */
+/* ------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    line-height: 1.6;
+    background-color: var(--fondo); 
+    color: var(--texto-principal);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.4s, color 0.4s; 
+}
+p, h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 15px;
+    color: var(--texto-principal);
+    font-family: 'poppins', sans-serif;
+}
+a {
+    text-decoration: none;
+    color: var(--rojo-vivo); 
+    transition: color 0.3s;
+}
+
+a:hover {
+    transform: scale(1.02);
+    transition: transform 0.3s;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+.imagen-logo {
+    height: 50px;
+    width: auto;
+    border-radius: 12px;
+    display: block; 
+}
+.imagen-logo:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s;
+}
+
+/* ------------------------- */
+/* 2. ESTRUCTURA Y NAVEGACIÓN (HEADER)  */
+/* ------------------------- */
+header {
+    width: 100%;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-border);
+    transition: background 0.4s, border-color 0.4s;
+    padding: 8px 0; /* antes 20px */
+    display: flex;
+    justify-content: center;
+}
+
+
+/* CONTENEDOR INTERNO: CENTRA Y DISTRIBUYE LOS ELEMENTOS (LOGO, NAV, TOGGLE) */
+header .inner,
+header .header-inner,
+header > .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* Distribuye espacio entre Logo, Nav y Toggle */
+    align-items: center;
+    padding: 0 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espacio entre el toggle móvil y el logo */
+    flex-shrink: 0;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.6em;
+    font-weight: bold;
+    color: var(--texto-principal);
+}
+nav {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+nav ul li a {
+    padding: 8px 12px;
+    color: var(--texto-muted);
+    transition: color 0.3s;
+}
+
+
+nav ul li a:hover {
+    color: var(--rojo-vivo);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8em;
+    color: var(--texto-principal);
+    cursor: pointer;
+}
+
+/* ------------------------- */
+/* 3. COMPONENTES REUTILIZABLES */
+/* ------------------------- */
+.boton-primario {
+    display: inline-block;
+    background-color: var(--oxido); 
+    color: var(--fondo-tarjeta); 
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-top: 15px;
+    transition: background-color 0.3s, transform 0.15s, box-shadow 0.3s;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    box-shadow: 0 3px 8px var(--sombra);
+}
+
+.boton-primario:hover {
+    background-color: var(--oxido-light); 
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.boton-secundario {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--texto-principal);
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-top: 10px;
+    border: 2px solid var(--oxido);
+    transition: all 0.3s;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.boton-secundario:hover {
+    background-color: var(--oxido);
+    color: var(--fondo-tarjeta);
+    text-decoration: none;
+}
+
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ------------------------- */
+/* 4. HOME (INDEX.HTML)      */
+/* ------------------------- */
+.hero {
+    background: url('imagenes/hero-bg.png') no-repeat center center/cover;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fffdfa; 
+    margin-bottom: 40px;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--overlay); 
+    transition: background 0.4s;
+}
+
+.hero-contenido {
+    position: relative; 
+    z-index: 10; 
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(40,20,10,0.6);
+    color: var(--amarillo);
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: #fffdfa;
+}
+
+.destacados h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2em;
+    color: var(--texto-principal);
+}
+
+.grid-destacados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.producto-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border); 
+
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px var(--sombra);
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.4s, border-color 0.4s;
+    display: block;
+    text-align: center;
+    color: var(--texto-principal);
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--sombra-strong);
+    text-decoration: none;
+}
+.producto-card img {
+    height: 300px; 
+    width: 100%;
+    object-fit: cover;
+}
+.producto-card h3 {
+    margin: 15px 0 5px;
+    font-size: 1.3em;
+    color: var(--rojo-vivo);
+}
+.producto-card p {
+    padding-bottom: 15px;
+    color: var(--texto-muted);
+}
+
+
+/* ------------------------- */
+/* 5. GALERÍA (GALERIA.HTML) */
+/* ------------------------- */
+.pagina-galeria h1 {
+    text-align: center;
+    margin-bottom: 5px;
+    color: var(--texto-principal);
+}
+
+.pagina-galeria .subtitulo {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--texto-muted);
+}
+
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.producto-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border); 
+
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 15px;
+    box-shadow: 0 4px 10px var(--sombra);
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.4s, border-color 0.4s;
+    display: block;
+    color: var(--texto-principal);
+}
+
+.producto-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--sombra-strong);
+    text-decoration: none;
+}
+.producto-item img {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+.producto-item h3 {
+    margin: 10px 0 5px;
+    font-size: 1.2em;
+    color: var(--rojo-vivo);
+}
+.producto-item .precio {
+    font-weight: bold;
+    color: var(--oxido);
+    margin-bottom: 10px;
+}
+
+
+/* ------------------------- */
+/* 6. PRODUCTO DETALLE (PRODUCTO.HTML) */
+/* ------------------------- */
+.pagina-producto {
+    padding-top: 40px;
+}
+
+.contenedor-producto {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border); 
+
+    display: flex;
+    gap: 40px;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px var(--sombra);
+    transition: background-color 0.4s, border-color 0.4s;
+}
+
+.producto-imagenes {
+    flex: 1;
+}
+
+.imagen-principal {
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.miniaturas {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+.miniaturas img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    opacity: 0.85;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.15s;
+}
+
+.miniaturas img:hover {
+    opacity: 1;
+    border: 1px solid var(--oxido);
+    transform: translateY(-2px);
+}
+
+.producto-info {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.titulo-producto {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    color: var(--rojo-vivo);
+}
+
+.categoria {
+    color: var(--texto-muted);
+    margin-bottom: 20px;
+}
+
+.precio-final {
+    font-size: 2em;
+    color: var(--oxido);
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.producto-info h2 {
+    border-bottom: 1px solid var(--nav-border); 
+    padding-bottom: 5px;
+    margin-top: 20px;
+}
+
+.producto-info p {
+    margin-bottom: 25px;
+    text-align: justify;
+    color: var(--texto-muted);
+}
+
+.como-comprar {
+    margin-top: 30px;
+    font-size: 1.3em;
+    color: var(--texto-principal);
+}
+
+.boton-compra {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box; 
+    padding: 12px;
+}
+
+.boton-whatsapp {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    display: block; 
+    margin-top: 15px; 
+    background: var(--amarillo);
+    color: var(--texto-principal);
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--nav-border); 
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+
+/* ------------------------- */
+/* 7. CONTACTO (CONTACTO.HTML) */
+/* ------------------------- */
+.pagina-contacto h1 {
+    text-align: center;
+    margin-bottom: 5px;
+    color: var(--texto-principal);
+}
+
+.pagina-contacto p {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--texto-muted);
+}
+
+.info-contacto {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.contacto-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border); 
+
+    flex: 1;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px var(--sombra);
+    transition: background-color 0.4s, border-color 0.4s;
+}
+
+.contacto-item h3 {
+    margin: 15px 0 5px;
+}
+
+.contacto-item p {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.contacto-item i {
+    font-size: 2em;
+    color: var(--icono-claro); 
+    display: block;
+    font-style: normal;
+    font-size: 40px;
+    margin-bottom: 10px;
+    transition: color 0.4s;
+}
+
+
+/* ------------------------- */
+/* 8. FOOTER Y LEGALES       */
+/* ------------------------- */
+footer {
+    background-color: var(--oscuro-footer);
+    color: var(--footer-text); 
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    font-size: 0.9em;
+    transition: background-color 0.4s;
+}
+
+.firma {
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    text-shadow: var(--accent) 1px 1px 4px;
+    color: rgba(255,246,232,0.8);
+}
+
+.enlaces-legales a {
+    color: rgba(255,246,232,0.8);
+    margin: 0 10px;
+    font-size: 0.85em;
+}
+
+.enlaces-legales a:hover {
+    color: var(--amarillo);
+}
+
+
+/* ------------------------- */
+/* 9. MODO OSCURO - BOTÓN */
+/* ------------------------- */
+
+#theme-toggle {
+    background: none;
+    border: 2px solid var(--texto-principal); 
+    color: var(--texto-principal); 
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: all 0.3s;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+body.dark-mode #theme-toggle {
+    border-color: var(--icono-claro); 
+    color: var(--icono-claro); 
+    background-color: transparent;
+}
+
+
+/* ------------------------- */
+/* 10. MEDIA QUERIES (ADAPTABILIDAD MÓVIL) */
+/* ------------------------- */
+/* ------------------------- */
+/* 10. MEDIA QUERIES (ADAPTABILIDAD MÓVIL) */
+/* ------------------------- */
+
+@media (max-width: 768px) {
+    
+    /* --------------------------------- */
+    /* NAVEGACIÓN (HEADER) - MÓVIL */
+    /* --------------------------------- */
+    
+    /* Asegura que el logo y el botón hamburguesa/toggle de tema se manejen bien */
+    header .header-inner {
+        /* Desactiva el space-between para que los elementos fluyan mejor */
+        justify-content: flex-start; 
+        gap: 15px; /* Espacio entre el toggle, logo y el toggle de tema */
+    }
+    
+    /* Mostrar botón de menú (Hamburguesa) */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Contenedor del logo */
+    .logo {
+        flex-grow: 1; /* Permite que el logo ocupe el espacio restante */
+        justify-content: flex-start;
+        flex-shrink: 1;
+    }
+    
+    /* Ocultar la navegación por defecto (usando max-height para la transición) */
+    nav {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: var(--header-bg);
+        box-shadow: 0 6px 15px var(--sombra);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        z-index: 100;
+    }
+
+.header-inner.menu-open nav {
+    max-height: 300px;
+}
+    
+    /* Apilamiento de enlaces en menú móvil */
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 0;
+    }
+    
+    nav ul li {
+        width: 100%;
+        border-bottom: 1px solid var(--nav-border);
+    }
+    
+    nav ul li:last-child {
+        border-bottom: none;
+    }
+    
+
+    nav ul li a {
+        padding: 12px;
+        width: 100%;
+        text-align: center;
+        color: var(--texto-principal);
+    }
+    
+    /* --------------------------------- */
+    /* OTROS AJUSTES MÓVILES */
+    /* --------------------------------- */
+    
+    /* Reducir padding del contenedor principal y logo */
+    header .inner,
+    header .header-inner,
+    header > .container {
+        padding: 0 10px;
+    }
+    
+    .logo a {
+        font-size: 1.5em; 
+    }
+    
+    .hero h1 {
+        font-size: 2em;
+    }
+    
+    /* Apilar secciones con flex */
+    .contenedor-producto,
+    .info-contacto {
+        flex-direction: column;
+    }
+    
+    .producto-info {
+        padding-left: 0;
+    }
+    
+    .contacto-item {
+        margin-bottom: 20px;
+    }
+    
+}

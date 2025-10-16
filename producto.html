@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Visual - Productos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="imagenes/favicon.ico">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+      <div class="logo">
+          <button class="menu-toggle" aria-label="Abrir menú">
+              <i class="fas fa-bars"></i>
+          </button>
+          <a href="index.html">
+              <img src="imagenes/logo.png" alt="Logo de la Tienda Visual" class="imagen-logo">
+          </a>
+      </div>
+
+      <nav>
+          <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="galeria.html">Galería de Trabajos</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+      </nav>
+
+      <button id="theme-toggle" aria-label="Cambiar modo claro/oscuro">
+          <i class="fas fa-moon"></i>
+      </button>
+  </div>
+</header>
+
+    <main class="pagina-producto">
+        <div class="contenedor-producto">
+            
+            <div class="producto-imagenes">
+                <img src="imagenes/producto1.png" alt="Producto Detalle" class="imagen-principal">
+                
+                <div class="miniaturas">
+                    <img src="imagenes/producto1-min1.png" alt="Miniatura 1">
+                    <img src="imagenes/producto1-min2.png" alt="Miniatura 2">
+                    <img src="imagenes/producto1-min3.png" alt="Miniatura 3">
+                </div>
+            </div>
+
+            <div class="producto-info">
+                <h1 class="titulo-producto">Obra Maestra del Otoño</h1>
+                <p class="categoria">Categoría: Pintura Acrílica</p>
+                <div class="precio-final">
+                    $180 USD
+                </div>
+                
+                <h2>Descripción</h2>
+                <p>Una pieza vibrante y llena de energía. Ideal para un salón o una oficina moderna. Los tonos cálidos le dan un aire de confort y exclusividad. Única unidad disponible. <a href="tyc.html">(Ver T&C de envío y devolución)</a></p>
+
+                <h3 class="como-comprar">¡Cómpralo Ahora!</h3>
+                <p>Serás redirigido a una página segura para completar tu pago.</p>
+                
+                <form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+                    <input type="hidden" name="cmd" value="_s-xclick">
+                    <input type="hidden" name="hosted_button_id" value="XXXXXXXXXXXXX"> <input type="hidden" name="currency_code" value="USD">
+                    <input type="submit" value="Pagar $180 USD con PayPal" class="boton-primario boton-compra">
+                </form>
+                
+                <h3 class="como-comprar">¿Prefieres encargar una versión personalizada?</h3>
+                <a href="https://wa.me/TUNUMERO?text=Hola,%20me%20interesa%20la%20Obra%20Maestra%20del%20Otoño%20y%20quiero%20pedir%20una%20personalización." target="_blank" class="boton-secundario boton-whatsapp">
+                    Preguntar por WhatsApp
+                </a>
+
+
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p class="firma">&copy; 2025 PixelNode - Todos los derechos reservados.</p>
+        <div class="enlaces-legales">
+            <a href="avisolegal.html">Aviso Legal y Privacidad</a>
+            <a href="tyc.html">Términos y Condiciones</a>
+        </div>
+    </footer>
+</body>
+</html>

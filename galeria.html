@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Visual - Galería</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="imagenes/favicon.ico"> 
+    <script src="theme.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+      <div class="logo">
+          <button class="menu-toggle" aria-label="Abrir menú">
+              <i class="fas fa-bars"></i>
+          </button>
+          <a href="index.html">
+              <img src="imagenes/logo.png" alt="Logo de la Tienda Visual" class="imagen-logo">
+          </a>
+      </div>
+
+      <nav>
+          <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="galeria.html">Galería de Trabajos</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+      </nav>
+
+      <button id="theme-toggle" aria-label="Cambiar modo claro/oscuro">
+          <i class="fas fa-moon"></i>
+      </button>
+  </div>
+</header>
+
+
+    <main class="pagina-galeria">
+        <h1>Galería Completa</h1>
+        <p class="subtitulo">Explora la colección. Haz clic en una imagen para ver los detalles.</p>
+
+        <div class="grid-galeria">
+            
+            <div class="producto-item">
+                <a href="producto.html">
+                    <img src="imagenes/producto4.png" alt="Producto 4">
+                    <h3>Pintura Minimalista</h3>
+                </a>
+                <p class="precio">$85 USD</p>
+                <button class="boton-secundario">Ver Detalles</button>
+            </div>
+
+            <div class="producto-item">
+                <a href="producto.html">
+                    <img src="imagenes/producto5.png" alt="Producto 5">
+                    <h3>Retrato en Sepia</h3>
+                </a>
+                <p class="precio">$120 USD</p>
+                <button class="boton-secundario">Ver Detalles</button>
+            </div>
+            
+            <div class="producto-item">
+                <a href="producto.html">
+                    <img src="imagenes/producto6.png" alt="Producto 6">
+                    <h3>Escultura Geométrica</h3>
+                </a>
+                <p class="precio">$150 USD</p>
+                <button class="boton-secundario">Ver Detalles</button>
+            </div>
+            
+            </div>
+    </main>
+
+    <footer>
+        <p class="firma">&copy; 2025 PixelNode - Todos los derechos reservados.</p>
+        <div class="enlaces-legales">
+            <a href="avisolegal.html">Aviso Legal y Privacidad</a>
+            <a href="tyc.html">Términos y Condiciones</a>
+        </div>
+    </footer>  
+    </body>
+    </html>
